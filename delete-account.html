@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supprimer mon compte - Cargoo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #FF6B00;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #020f2a;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .logo {
+            color: #FF6B00;
+        }
+        
+        h2 {
+            color: #020f2a;
+            font-size: 1.3em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #FF6B00;
+            padding-left: 15px;
+        }
+        
+        .warning {
+            background: #FFF3E8;
+            border-left: 4px solid #FF6B00;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning strong {
+            color: #FF6B00;
+        }
+        
+        form {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #020f2a;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        
+        input[type="email"],
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="email"]:focus,
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #FF6B00;
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .checkbox-group label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #FF6B00;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #E55A00;
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .success-message {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .info-box {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box strong {
+            color: #1976D2;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .contact-section {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        a {
+            color: #FF6B00;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="logo">Cargoo</span> - Supprimer Mon Compte</h1>
+            <p>Droit à l'oubli et suppression de données</p>
+        </header>
+
+        <main>
+            <h2>⚠️ Attention Importante</h2>
+            <div class="warning">
+                <strong>⚠️ ATTENTION:</strong> La suppression de votre compte est <strong>DÉFINITIVE</strong> et <strong>IRRÉVERSIBLE</strong>. 
+                Une fois supprimé, vous ne pourrez pas accéder à votre compte, vos commandes ou vos données.
+            </div>
+
+            <h2>Qu'adviendra-t-il de mes données?</h2>
+            <div class="info-box">
+                <strong>ℹ️ Processus de suppression:</strong>
+                <ul>
+                    <li>Votre profil et identifiants seront supprimés</li>
+                    <li>Votre historique d'achat sera anonymisé (selon les obligations légales)</li>
+                    <li>Vos données personnelles seront définitivement supprimées</li>
+                    <li>Les données de facturation seront conservées 7 ans (obligation légale)</li>
+                    <li>Le processus peut prendre jusqu'à 30 jours</li>
+                </ul>
+            </div>
+
+            <h2>📝 Formulaire de Suppression</h2>
+            <form id="deletionForm">
+                <div class="form-group">
+                    <label for="email">Adresse email associée à votre compte *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="example@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Nom et Prénom *</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        placeholder="Votre nom complet"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Raison de la suppression (optionnel)</label>
+                    <textarea 
+                        id="reason" 
+                        name="reason" 
+                        placeholder="Dites-nous pourquoi vous souhaitez supprimer votre compte..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input 
+                            type="checkbox" 
+                            id="understand" 
+                            name="understand"
+                            required
+                        >
+                        <label for="understand">
+                            Je comprends que cette action est définitive et irréversible
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input 
+                            type="checkbox" 
+                            id="confirm" 
+                            name="confirm"
+                            required
+                        >
+                        <label for="confirm">
+                            Je confirme la suppression de mon compte et de mes données
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">🗑️ Supprimer définitivement mon compte</button>
+                
+                <div class="success-message" id="successMsg">
+                    ✅ Votre demande de suppression a été reçue!<br>
+                    Nous allons traiter votre demande dans les 30 jours.
+                </div>
+            </form>
+
+            <h2>❓ Questions Fréquentes</h2>
+            <div style="margin-top: 20px;">
+                <h3 style="color: #FF6B00; margin-top: 15px;">Puis-je annuler la suppression?</h3>
+                <p>Non, la suppression est définitive. Une fois confirmée, vos données seront effacées.</p>
+
+                <h3 style="color: #FF6B00; margin-top: 15px;">Combien de temps pour la suppression complète?</h3>
+                <p>Généralement 7 à 30 jours. Vous recevrez une confirmation par email.</p>
+
+                <h3 style="color: #FF6B00; margin-top: 15px;">Mes factures seront-elles supprimées?</h3>
+                <p>Non. Les factures sont conservées 7 ans pour des raisons légales (obligations fiscales), mais anonymisées.</p>
+
+                <h3 style="color: #FF6B00; margin-top: 15px;">Vais-je recevoir une confirmation?</h3>
+                <p>Oui, nous enverrons une confirmation par email à l'adresse associée à votre compte.</p>
+            </div>
+
+            <div class="contact-section">
+                <h2 style="margin-top: 0; border-left: none; padding-left: 0;">📧 Besoin d'Aide?</h2>
+                <p>Si vous avez des questions ou des préoccupations, contactez-nous:</p>
+                <p>
+                    <strong>Email:</strong> <a href="mailto:contact@cargoo.ci">contact@cargoo.ci</a><br>
+                    <strong>Téléphone:</strong> +225 XX XX XX XX<br>
+                    <strong>Nous répondons en 24-48 heures</strong>
+                </p>
+            </div>
+
+            <h2>🔒 Vos Droits</h2>
+            <p>
+                Conformément au Règlement Général sur la Protection des Données (RGPD) et aux lois nationales, 
+                vous avez le droit de:
+            </p>
+            <ul>
+                <li>Demander l'accès à vos données</li>
+                <li>Corriger vos données personnelles</li>
+                <li>Demander la suppression de vos données (droit à l'oubli)</li>
+                <li>Recevoir vos données dans un format portable</li>
+                <li>Vous opposer au traitement de vos données</li>
+            </ul>
+
+            <p style="margin-top: 20px;">
+                <strong>Votre droit à la suppression est protégé par la loi.</strong> 
+                Cargoo respecte vos droits et traitera votre demande rapidement.
+            </p>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 <strong>Cargoo</strong> - Tous droits réservés</p>
+            <p><a href="https://topautoafrictaaf-boop.github.io/cargoo-privacy/privacy-policy.html">Politique de Confidentialité</a></p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('deletionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('name').value;
+            const reason = document.getElementById('reason').value;
+            
+            // Créer le contenu de l'email
+            const subject = `Demande de suppression de compte - ${name}`;
+            const body = `
+Demande de suppression de compte
+
+Email: ${email}
+Nom: ${name}
+Raison: ${reason || 'Non spécifiée'}
+
+Cette demande a été soumise le: ${new Date().toLocaleString('fr-FR')}
+
+Veuillez traiter cette demande conformément à la politique de confidentialité de Cargoo.
+            `;
+            
+            // Envoyer par email
+            window.location.href = `mailto:contact@cargoo.ci?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Afficher le message de succès
+            document.getElementById('successMsg').classList.add('show');
+            document.getElementById('submitBtn').disabled = true;
+            
+            // Réinitialiser après 3 secondes
+            setTimeout(() => {
+                document.getElementById('deletionForm').reset();
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('successMsg').classList.remove('show');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
